@@ -1,0 +1,51 @@
+{"id": "S01", "soru": "Şirkette üç yıldır çalışıyorum, yılda kaç gün tatil yapabilirim?", "dogru_bolumler": ["IK-01#2"], "anahtar_bilgiler": ["16"], "tip": "esanlamli", "bolum": "test"}
+{"id": "S02", "soru": "İzin talebimi kaç gün önceden girmem gerekiyor?", "dogru_bolumler": ["IK-01#3"], "anahtar_bilgiler": ["10 iş günü"], "tip": "dogrudan", "bolum": "dev"}
+{"id": "S03", "soru": "Bu yıl kullanmadığım izin günleri seneye geçer mi?", "dogru_bolumler": ["IK-01#5"], "anahtar_bilgiler": ["5 iş günü", "31 Mart"], "tip": "esanlamli", "bolum": "test"}
+{"id": "S04", "soru": "Babalık izni kaç gün?", "dogru_bolumler": ["IK-01#7"], "anahtar_bilgiler": ["7"], "tip": "dogrudan", "bolum": "test"}
+{"id": "S05", "soru": "Haftada kaç gün ofiste bulunmam gerekiyor?", "dogru_bolumler": ["IK-02#2"], "anahtar_bilgiler": ["3"], "tip": "dogrudan", "bolum": "test"}
+{"id": "S06", "soru": "Evden çalışanlara internet parası veriliyor mu?", "dogru_bolumler": ["IK-02#5"], "anahtar_bilgiler": ["750"], "tip": "esanlamli", "bolum": "dev"}
+{"id": "S07", "soru": "Yurt dışından uzaktan çalışabilir miyim, bunun bir sınırı var mı?", "dogru_bolumler": ["IK-02#4"], "anahtar_bilgiler": ["20 iş günü"], "tip": "dogrudan", "bolum": "dev"}
+{"id": "S08", "soru": "Kafede halka açık internete bağlanıp çalışabilir miyim?", "dogru_bolumler": ["IK-02#7"], "anahtar_bilgiler": ["VPN"], "tip": "esanlamli", "bolum": "dev"}
+{"id": "S09", "soru": "Bir yılda en fazla ne kadar fazla mesai yapılabilir?", "dogru_bolumler": ["IK-03#3"], "anahtar_bilgiler": ["270"], "tip": "dogrudan", "bolum": "dev"}
+{"id": "S10", "soru": "Fazladan çalıştığım saatlerin karşılığında para yerine izin alabilir miyim?", "dogru_bolumler": ["IK-03#4"], "anahtar_bilgiler": ["bir buçuk saat"], "tip": "esanlamli", "bolum": "test"}
+{"id": "S11", "soru": "Bayram günü çalışırsam bana ne kadar ödenir?", "dogru_bolumler": ["IK-03#5"], "anahtar_bilgiler": ["bir günlük ücret"], "tip": "esanlamli", "bolum": "test"}
+{"id": "S12", "soru": "Yıl sonu performans notumun ne kadarı hedeflerden geliyor?", "dogru_bolumler": ["IK-04#4"], "anahtar_bilgiler": ["yüzde 70"], "tip": "esanlamli", "bolum": "test"}
+{"id": "S13", "soru": "Performans puanıma itiraz etmek için ne kadar sürem var?", "dogru_bolumler": ["IK-04#6"], "anahtar_bilgiler": ["10 iş günü"], "tip": "dogrudan", "bolum": "test"}
+{"id": "S14", "soru": "Kalibrasyon toplantısına kimler katılır?", "dogru_bolumler": ["IK-04#5"], "anahtar_bilgiler": ["birim direktörü", "İK iş ortağı"], "tip": "dogrudan", "bolum": "test"}
+{"id": "S15", "soru": "Kendimi geliştirmem için şirketin bana ayırdığı para ne kadar?", "dogru_bolumler": ["IK-05#2"], "anahtar_bilgiler": ["15.000"], "tip": "esanlamli", "bolum": "dev"}
+{"id": "S16", "soru": "Master yaparsam okul ücretimi şirket öder mi?", "dogru_bolumler": ["IK-05#5"], "anahtar_bilgiler": ["yüzde 50"], "tip": "esanlamli", "bolum": "dev"}
+{"id": "S17", "soru": "Sertifika sınavına girmek için yıllık iznimi mi kullanmam gerekir?", "dogru_bolumler": ["IK-05#6"], "anahtar_bilgiler": ["5 iş günü"], "tip": "esanlamli", "bolum": "test"}
+{"id": "S18", "soru": "Konferanstan döndükten sonra benden ne yapmam bekleniyor?", "dogru_bolumler": ["IK-05#7"], "anahtar_bilgiler": ["sunum"], "tip": "dogrudan", "bolum": "dev"}
+{"id": "S19", "soru": "Yemek kartına günlük ne kadar yükleniyor?", "dogru_bolumler": ["IK-06#4"], "anahtar_bilgiler": ["400"], "tip": "dogrudan", "bolum": "test"}
+{"id": "S20", "soru": "Eşimi şirketin özel sağlık sigortasına ekleyebilir miyim?", "dogru_bolumler": ["IK-06#5"], "anahtar_bilgiler": ["yüzde 50"], "tip": "dogrudan", "bolum": "test"}
+{"id": "S21", "soru": "Hakkımda soruşturma açılırsa kendimi savunmak için kaç günüm olur?", "dogru_bolumler": ["IK-07#3"], "anahtar_bilgiler": ["7 iş günü"], "tip": "esanlamli", "bolum": "test"}
+{"id": "S22", "soru": "Ankara'da otelde bir gece için en fazla ne kadar harcayabilirim?", "dogru_bolumler": ["FIN-01#4"], "anahtar_bilgiler": ["4.000"], "tip": "esanlamli", "bolum": "test"}
+{"id": "S23", "soru": "Yurt içi iş gezisinde günlük yemek parası ne kadar?", "dogru_bolumler": ["FIN-01#5"], "anahtar_bilgiler": ["1.200"], "tip": "esanlamli", "bolum": "test"}
+{"id": "S24", "soru": "Seyahat masraflarımı en geç ne zamana kadar sisteme girmeliyim?", "dogru_bolumler": ["FIN-01#6"], "anahtar_bilgiler": ["10 iş günü"], "tip": "dogrudan", "bolum": "test"}
+{"id": "S25", "soru": "Uzun uçuşlarda business sınıfı ile uçabilir miyim?", "dogru_bolumler": ["FIN-01#3"], "anahtar_bilgiler": ["6 saat"], "tip": "dogrudan", "bolum": "test"}
+{"id": "S26", "soru": "Kaç liranın üstündeki alımlar için üç ayrı teklif gerekiyor?", "dogru_bolumler": ["FIN-02#3"], "anahtar_bilgiler": ["50.000"], "tip": "dogrudan", "bolum": "test"}
+{"id": "S27", "soru": "200 bin liralık bir alımı kim onaylar?", "dogru_bolumler": ["FIN-02#4"], "anahtar_bilgiler": ["birim direktörü"], "tip": "esanlamli", "bolum": "test"}
+{"id": "S28", "soru": "Deneme sürümü bir programı bilgisayarıma kendim kurabilir miyim?", "dogru_bolumler": ["FIN-02#6", "BT-03#6"], "anahtar_bilgiler": ["BT"], "tip": "esanlamli", "bolum": "test"}
+{"id": "S29", "soru": "Gizli bir belgeyi müşteriye mail ile nasıl göndermeliyim?", "dogru_bolumler": ["BT-01#4"], "anahtar_bilgiler": ["şifrelenmiş"], "tip": "esanlamli", "bolum": "test"}
+{"id": "S30", "soru": "Gizli bilgileri internetteki bir sohbet robotuna yazabilir miyim?", "dogru_bolumler": ["BT-01#5"], "anahtar_bilgiler": ["onaylanmamış"], "tip": "esanlamli", "bolum": "test"}
+{"id": "S31", "soru": "Şüpheli bir e-posta gelirse ne yapmalıyım?", "dogru_bolumler": ["BT-01#6"], "anahtar_bilgiler": ["Şüpheli Bildir"], "tip": "dogrudan", "bolum": "test"}
+{"id": "S32", "soru": "Şifrem en az kaç karakter olmalı?", "dogru_bolumler": ["BT-02#2"], "anahtar_bilgiler": ["14"], "tip": "esanlamli", "bolum": "test"}
+{"id": "S33", "soru": "Birkaç kez yanlış şifre girersem hesabım kapanır mı?", "dogru_bolumler": ["BT-02#4"], "anahtar_bilgiler": ["5", "15 dakika"], "tip": "esanlamli", "bolum": "test"}
+{"id": "S34", "soru": "Laptopum kaç yılda bir yenileniyor?", "dogru_bolumler": ["BT-03#4"], "anahtar_bilgiler": ["4 yıl"], "tip": "esanlamli", "bolum": "test"}
+{"id": "S35", "soru": "Teknik destek akşamları da çalışıyor mu?", "dogru_bolumler": ["BT-03#2"], "anahtar_bilgiler": ["20.00"], "tip": "esanlamli", "bolum": "dev"}
+{"id": "S36", "soru": "Bir müşteri hakkındaki verilerin silinmesini isterse ne yapmalıyım?", "dogru_bolumler": ["HUK-01#4"], "anahtar_bilgiler": ["30 gün"], "tip": "dogrudan", "bolum": "test"}
+{"id": "S37", "soru": "Veri ihlali olursa kurula kaç saat içinde bildirim yapılır?", "dogru_bolumler": ["HUK-01#5"], "anahtar_bilgiler": ["72"], "tip": "dogrudan", "bolum": "test"}
+{"id": "S38", "soru": "Uygulamayı test ederken gerçek müşteri bilgilerini kullanabilir miyim?", "dogru_bolumler": ["HUK-01#6"], "anahtar_bilgiler": ["anonimleştirilmiş"], "tip": "dogrudan", "bolum": "test"}
+{"id": "S39", "soru": "İşe alınmayan adayların CV'leri ne kadar süre tutuluyor?", "dogru_bolumler": ["HUK-02#2"], "anahtar_bilgiler": ["1 yıl"], "tip": "esanlamli", "bolum": "test"}
+{"id": "S40", "soru": "Güvenlik kamerası görüntüleri ne kadar saklanıyor?", "dogru_bolumler": ["HUK-02#2"], "anahtar_bilgiler": ["30 gün"], "tip": "dogrudan", "bolum": "test"}
+{"id": "S41", "soru": "Binada yangın çıkarsa nereye gitmeliyim?", "dogru_bolumler": ["ISG-01#2"], "anahtar_bilgiler": ["toplanma alanı"], "tip": "dogrudan", "bolum": "dev"}
+{"id": "S42", "soru": "Tedarikçinin hediye ettiği 3.000 TL değerindeki saati kabul edebilir miyim?", "dogru_bolumler": ["GEN-01#3"], "anahtar_bilgiler": ["1.500"], "tip": "esanlamli", "bolum": "test"}
+{"id": "S43", "soru": "Kardeşimin ortağı olduğu bir firma bize teklif verdi, ne yapmalıyım?", "dogru_bolumler": ["GEN-01#2"], "anahtar_bilgiler": ["Etik Kurulu"], "tip": "esanlamli", "bolum": "test"}
+{"id": "S44", "soru": "İşe başladığım ilk gün saat kaçta orada olmalıyım?", "dogru_bolumler": ["GEN-02#2"], "anahtar_bilgiler": ["09.30"], "tip": "esanlamli", "bolum": "test"}
+{"id": "S45", "soru": "Deneme süresi ne kadar?", "dogru_bolumler": ["GEN-02#4"], "anahtar_bilgiler": ["2 ay"], "tip": "dogrudan", "bolum": "test"}
+{"id": "S46", "soru": "Kriz ekibi kriz bildiriminden sonra ne kadar sürede toplanır?", "dogru_bolumler": ["YON-01#2"], "anahtar_bilgiler": ["2 saat"], "tip": "dogrudan", "bolum": "test"}
+{"id": "S47", "soru": "Şirketin kreş yardımı var mı?", "dogru_bolumler": [], "anahtar_bilgiler": [], "tip": "cevapsiz", "bolum": "test"}
+{"id": "S48", "soru": "Doğum izni kaç hafta?", "dogru_bolumler": [], "anahtar_bilgiler": [], "tip": "cevapsiz", "bolum": "test"}
+{"id": "S49", "soru": "Ofise evcil hayvanımı getirebilir miyim?", "dogru_bolumler": [], "anahtar_bilgiler": [], "tip": "cevapsiz", "bolum": "test"}
+{"id": "S50", "soru": "Bireysel emeklilik planına şirket yüzde kaç katkı yapıyor?", "dogru_bolumler": [], "anahtar_bilgiler": [], "tip": "cevapsiz", "bolum": "test"}
+{"id": "S51", "soru": "Spor salonu üyeliği için destek veriliyor mu?", "dogru_bolumler": [], "anahtar_bilgiler": [], "tip": "cevapsiz", "bolum": "dev"}

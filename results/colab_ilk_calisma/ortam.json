@@ -1,0 +1,13 @@
+{
+  "python": "3.13.18",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "torch": "2.14.1+cu130",
+  "cuda": true,
+  "gpu": "Tesla T4",
+  "transformers": "5.24.1",
+  "sentence_transformers": "5.7.0",
+  "faiss": "1.16.1",
+  "rank_bm25": "?",
+  "streamlit": "1.68.0",
+  "numpy": "2.4.6"
+}

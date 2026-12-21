@@ -1,0 +1,20 @@
+{
+  "split": "test",
+  "model": "Qwen/Qwen3-1.7B",
+  "method": "hybrid_rerank",
+  "ozet": {
+    "dogru_cevap_orani": 0.6666666666666666,
+    "anahtar_bilgi_kapsama_ort": 0.7361111111111112,
+    "kaynak_gosterme_orani": 0.8333333333333334,
+    "desteksiz_sayi_iceren_cevap_orani": 0.05555555555555555,
+    "cevapsiz_sorularda_dogru_red": "4/4",
+    "ortalama_sure_sn": 2.8575
+  },
+  "hata_turleri": {
+    "dogru": 24,
+    "eksik_veya_yanlis": 7,
+    "dogru_red": 4,
+    "gereksiz_red": 3,
+    "celiskili_red": 2
+  }
+}

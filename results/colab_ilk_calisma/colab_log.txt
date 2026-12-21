@@ -1,0 +1,481 @@
+{"python": "3.13.18", "platform": "Linux-6.6.159+-x86_64-with-glibc2.39", "torch": "2.14.1+cu130", "cuda": true, "gpu": "Tesla T4", "transformers": "5.24.1", "sentence_transformers": "5.7.0", "faiss": "1.16.1", "rank_bm25": "?", "streamlit": "1.68.0", "numpy": "2.4.6"}
+
+===== Birim testleri =====
+$ -m pytest -q -p no:cacheprovider
+......................                                                   [100%]
+22 passed in 0.40s
+[Birim testleri] çıkış kodu 0, 3 sn
+
+===== Dizin kurulumu =====
+$ scripts/build_index.py
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+SQLite: /content/rag-kurumsal-asistan/artifacts/belgeler.sqlite (19 belge sürümü, 126 parça)
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6563.60it/s]
+FAISS: /content/rag-kurumsal-asistan/artifacts/e5.faiss
+[Dizin kurulumu] çıkış kodu 0, 30 sn
+
+===== Getirme dev =====
+$ scripts/evaluate_retrieval.py --split dev
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 16818.12it/s]
+
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 393/393 [00:00<00:00, 4469.96it/s]
+# Getirme sonuçları (dev, 10 cevaplanabilir soru, 126 parça)
+
+| Yöntem | hit@5 | recall@5 (95% GA) | MRR@10 (95% GA) | recall@5 doğrudan | recall@5 eşanlamlı | ms/soru |
+|---|---|---|---|---|---|---|
+| bm25 | 0.900 | 0.900 [0.70, 1.00] | 0.642 [0.41, 0.87] | 1.0 | 0.8 | 0.6 |
+| dense | 1.000 | 1.000 [1.00, 1.00] | 0.950 [0.85, 1.00] | 1.0 | 1.0 | 74.6 |
+| hybrid | 1.000 | 1.000 [1.00, 1.00] | 0.933 [0.80, 1.00] | 1.0 | 1.0 | 18.6 |
+| hybrid_rerank | 1.000 | 1.000 [1.00, 1.00] | 1.000 [1.00, 1.00] | 1.0 | 1.0 | 332.4 |
+
+Eşleştirilmiş bootstrap farkı (aynı sorular, 10.000 tekrar):
+
+- dense - bm25 (recall@5): +0.100 [+0.000, +0.300]
+- hybrid - bm25 (recall@5): +0.100 [+0.000, +0.300]
+- hybrid_rerank - bm25 (recall@5): +0.100 [+0.000, +0.300]
+
+Sürüm filtresi kapalıyken (eski izin politikası da aranırsa):
+
+- bm25: eski sürüm 2 soruda ilk 5'e girdi; recall@5 0.9
+- dense: eski sürüm 2 soruda ilk 5'e girdi; recall@5 1.0
+[Getirme dev] çıkış kodu 0, 52 sn
+
+===== Getirme test =====
+$ scripts/evaluate_retrieval.py --split test
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4061.30it/s]
+
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 393/393 [00:00<00:00, 5160.34it/s]
+# Getirme sonuçları (test, 36 cevaplanabilir soru, 126 parça)
+
+| Yöntem | hit@5 | recall@5 (95% GA) | MRR@10 (95% GA) | recall@5 doğrudan | recall@5 eşanlamlı | ms/soru |
+|---|---|---|---|---|---|---|
+| bm25 | 0.944 | 0.931 [0.85, 1.00] | 0.791 [0.68, 0.89] | 0.938 | 0.925 | 0.3 |
+| dense | 1.000 | 1.000 [1.00, 1.00] | 0.964 [0.91, 1.00] | 1.0 | 1.0 | 21.5 |
+| hybrid | 0.972 | 0.972 [0.92, 1.00] | 0.917 [0.83, 0.99] | 0.938 | 1.0 | 18.1 |
+| hybrid_rerank | 1.000 | 1.000 [1.00, 1.00] | 0.986 [0.96, 1.00] | 1.0 | 1.0 | 341.0 |
+
+Eşleştirilmiş bootstrap farkı (aynı sorular, 10.000 tekrar):
+
+- dense - bm25 (recall@5): +0.069 [+0.000, +0.153]
+- hybrid - bm25 (recall@5): +0.042 [+0.000, +0.111]
+- hybrid_rerank - bm25 (recall@5): +0.069 [+0.000, +0.153]
+
+Sürüm filtresi kapalıyken (eski izin politikası da aranırsa):
+
+- bm25: eski sürüm 10 soruda ilk 5'e girdi; recall@5 0.903
+- dense: eski sürüm 8 soruda ilk 5'e girdi; recall@5 0.972
+[Getirme test] çıkış kodu 0, 34 sn
+
+===== Üretim dev Qwen/Qwen2.5-1.5B-Instruct =====
+$ scripts/evaluate_generation.py --split dev --model Qwen/Qwen2.5-1.5B-Instruct
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4627.96it/s]
+
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 393/393 [00:00<00:00, 9631.99it/s]
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/338 [00:03<21:39,  3.86s/it]
+Loading weights:  22%|██▏       | 76/338 [00:04<00:10, 25.94it/s]
+Loading weights:  29%|██▊       | 97/338 [00:04<00:08, 29.17it/s]
+Loading weights:  33%|███▎      | 110/338 [00:04<00:07, 30.91it/s]
+Loading weights:  36%|███▌      | 120/338 [00:05<00:07, 29.14it/s]
+Loading weights:  38%|███▊      | 127/338 [00:05<00:07, 27.78it/s]
+Loading weights:  40%|███▉      | 135/338 [00:05<00:06, 29.31it/s]
+Loading weights:  41%|████▏     | 140/338 [00:06<00:07, 27.89it/s]
+Loading weights:  44%|████▍     | 148/338 [00:06<00:06, 29.76it/s]
+Loading weights:  47%|████▋     | 159/338 [00:06<00:05, 31.51it/s]
+Loading weights:  48%|████▊     | 163/338 [00:06<00:06, 28.50it/s]
+Loading weights:  51%|█████     | 172/338 [00:07<00:05, 31.64it/s]
+Loading weights:  54%|█████▍    | 183/338 [00:07<00:04, 32.36it/s]
+Loading weights:  55%|█████▌    | 187/338 [00:07<00:05, 27.90it/s]
+Loading weights:  58%|█████▊    | 196/338 [00:07<00:04, 31.06it/s]
+Loading weights:  61%|██████    | 207/338 [00:08<00:04, 32.49it/s]
+Loading weights:  62%|██████▏   | 211/338 [00:08<00:04, 28.89it/s]
+Loading weights:  65%|██████▌   | 220/338 [00:08<00:03, 32.25it/s]
+Loading weights:  68%|██████▊   | 231/338 [00:08<00:03, 33.08it/s]
+Loading weights:  70%|██████▉   | 235/338 [00:09<00:03, 29.43it/s]
+Loading weights:  72%|███████▏  | 244/338 [00:09<00:02, 32.78it/s]
+Loading weights:  75%|███████▌  | 255/338 [00:09<00:02, 33.93it/s]
+Loading weights:  77%|███████▋  | 259/338 [00:09<00:02, 29.89it/s]
+Loading weights:  79%|███████▉  | 268/338 [00:10<00:02, 32.97it/s]
+Loading weights:  80%|████████  | 272/338 [00:10<00:01, 33.59it/s]
+Loading weights:  83%|████████▎ | 279/338 [00:10<00:01, 32.23it/s]
+Loading weights:  84%|████████▎ | 283/338 [00:10<00:01, 27.99it/s]
+Loading weights:  86%|████████▋ | 292/338 [00:10<00:01, 31.88it/s]
+Loading weights:  90%|████████▉ | 303/338 [00:11<00:01, 33.37it/s]
+Loading weights:  91%|█████████ | 307/338 [00:11<00:01, 29.27it/s]
+Loading weights:  93%|█████████▎| 316/338 [00:11<00:00, 32.12it/s]
+Loading weights:  95%|█████████▍| 320/338 [00:11<00:00, 31.72it/s]
+Loading weights:  97%|█████████▋| 327/338 [00:12<00:00, 30.09it/s]
+Loading weights:  98%|█████████▊| 331/338 [00:12<00:00, 28.33it/s]
+Loading weights: 100%|██████████| 338/338 [00:12<00:00, 27.75it/s]
+S02 [eksik_veya_yanlis] 'İzin talebiminiz, çalışanın bağlı olduğu yöneticinin onayına düşer. Bu nedenle, talebiniz, çalışanın'
+S06 [eksik_veya_yanlis] 'Ev ofisi için ergonomik sandalye talebi BT Destek ve Donanım Talep Prosedürü ile yapılır.'
+S07 [eksik_veya_yanlis] 'Yurt dışından uzaktan çalışabilirsiniz, ancak bu durumun bir sınırı vardır. Uzaktan çalışma, yurt dı'
+S08 [desteksiz_bilgi] 'No. Kafede halka açık internete bağlanıp çalışamazsınız. [1] belgenin 7. bölümünde, "Kamuya açık Wi-'
+S09 [desteksiz_bilgi] 'Yılın en fazla mesai sayısı, yıllık izin politikasında belirtilen en az 10 iş günü olan bir parçasın'
+S15 [dogru_ama_kaynaksiz] '15.000 TL'
+S16 [gereksiz_red] 'Bu bilgi belgelerde yer almıyor.'
+S18 [dogru_ama_kaynaksiz] 'Konferanstan döndükten sonra benden beklenen şey kısa bir sunum yapmak ve notlarını şirket içi bilgi'
+S35 [dogru_ama_kaynaksiz] "Evet, teknik destek talepleri BT Destek Portalı'ndan kayıt açılarak yapılır. Acil durumlarda iç hat "
+S41 [dogru_ama_kaynaksiz] 'Binada yangın çıkarsa, en yakın yangın alarm butonuna basılır ve çalışanlar 112 aranır. Asansör kull'
+S51 [uydurma_cevap] "Spor salonu üyeliği için teknik destek talepleri BT Destek Portalı'ndan talep edilebilir."
+# Cevap üretimi (dev, model Qwen/Qwen2.5-1.5B-Instruct, getirme hybrid_rerank)
+
+Cevaplanabilir soru: 10 · Cevabı belgelerde olmayan soru: 1
+
+| Ölçüt | Değer |
+|---|---|
+| dogru_cevap_orani | 0.000 |
+| anahtar_bilgi_kapsama_ort | 0.500 |
+| kaynak_gosterme_orani | 0.100 |
+| desteksiz_sayi_iceren_cevap_orani | 0.200 |
+| cevapsiz_sorularda_dogru_red | 0/1 |
+| ortalama_sure_sn | 2.655 |
+
+Otomatik hata türleri (elle gözden geçirilmeli):
+
+- dogru_ama_kaynaksiz: 4
+- eksik_veya_yanlis: 3
+- desteksiz_bilgi: 2
+- gereksiz_red: 1
+- uydurma_cevap: 1
+[Üretim dev Qwen/Qwen2.5-1.5B-Instruct] çıkış kodu 0, 93 sn
+
+===== Üretim dev Qwen/Qwen3-1.7B =====
+$ scripts/evaluate_generation.py --split dev --model Qwen/Qwen3-1.7B
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:  38%|███▊      | 75/199 [00:00<00:00, 733.81it/s]
+Loading weights:  75%|███████▍  | 149/199 [00:00<00:00, 737.26it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 735.32it/s]
+
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]
+Loading weights:  41%|████      | 162/393 [00:00<00:00, 1607.89it/s]
+Loading weights:  82%|████████▏ | 323/393 [00:00<00:00, 1001.24it/s]
+Loading weights: 100%|██████████| 393/393 [00:00<00:00, 1059.63it/s]
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+Fetching 2 files:  50%|█████     | 1/2 [00:06<00:06,  6.99s/it]
+Fetching 2 files: 100%|██████████| 2/2 [00:27<00:00, 15.10s/it]
+Fetching 2 files: 100%|██████████| 2/2 [00:27<00:00, 13.88s/it]
+
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/311 [00:04<24:49,  4.80s/it]
+Loading weights:   1%|▏         | 4/311 [00:04<04:54,  1.04it/s]
+Loading weights:   2%|▏         | 6/311 [00:05<02:58,  1.71it/s]
+Loading weights:   5%|▍         | 15/311 [00:05<00:50,  5.88it/s]
+Loading weights:   6%|▌         | 18/311 [00:05<00:42,  6.95it/s]
+Loading weights:   8%|▊         | 26/311 [00:05<00:24, 11.75it/s]
+Loading weights:   9%|▉         | 29/311 [00:05<00:22, 12.41it/s]
+Loading weights:  12%|█▏        | 37/311 [00:06<00:14, 18.43it/s]
+Loading weights:  13%|█▎        | 41/311 [00:06<00:14, 19.26it/s]
+Loading weights:  15%|█▌        | 48/311 [00:06<00:11, 23.23it/s]
+Loading weights:  17%|█▋        | 52/311 [00:06<00:11, 22.39it/s]
+Loading weights:  19%|█▉        | 59/311 [00:06<00:09, 25.85it/s]
+Loading weights:  20%|█▉        | 62/311 [00:07<00:10, 22.74it/s]
+Loading weights:  23%|██▎       | 70/311 [00:07<00:08, 27.70it/s]
+Loading weights:  23%|██▎       | 73/311 [00:07<00:09, 23.98it/s]
+Loading weights:  26%|██▌       | 81/311 [00:07<00:08, 28.59it/s]
+Loading weights:  27%|██▋       | 84/311 [00:07<00:09, 24.67it/s]
+Loading weights:  30%|██▉       | 92/311 [00:08<00:07, 28.85it/s]
+Loading weights:  31%|███       | 95/311 [00:08<00:08, 24.53it/s]
+Loading weights:  33%|███▎      | 103/311 [00:08<00:07, 29.08it/s]
+Loading weights:  34%|███▍      | 106/311 [00:08<00:08, 24.38it/s]
+Loading weights:  37%|███▋      | 114/311 [00:08<00:06, 29.28it/s]
+Loading weights:  38%|███▊      | 117/311 [00:09<00:07, 24.93it/s]
+Loading weights:  40%|████      | 125/311 [00:09<00:06, 29.45it/s]
+Loading weights:  41%|████      | 128/311 [00:09<00:07, 23.19it/s]
+Loading weights:  44%|████▎     | 136/311 [00:09<00:06, 26.02it/s]
+Loading weights:  45%|████▍     | 139/311 [00:10<00:07, 21.87it/s]
+Loading weights:  47%|████▋     | 147/311 [00:10<00:06, 25.31it/s]
+Loading weights:  48%|████▊     | 150/311 [00:10<00:07, 20.72it/s]
+Loading weights:  51%|█████     | 158/311 [00:10<00:06, 22.86it/s]
+Loading weights:  52%|█████▏    | 161/311 [00:11<00:07, 20.04it/s]
+Loading weights:  54%|█████▍    | 169/311 [00:11<00:05, 24.00it/s]
+Loading weights:  55%|█████▌    | 172/311 [00:11<00:06, 20.63it/s]
+Loading weights:  58%|█████▊    | 180/311 [00:11<00:05, 24.68it/s]
+Loading weights:  59%|█████▉    | 183/311 [00:12<00:05, 21.53it/s]
+Loading weights:  61%|██████▏   | 191/311 [00:12<00:04, 25.37it/s]
+Loading weights:  62%|██████▏   | 194/311 [00:12<00:05, 21.72it/s]
+Loading weights:  65%|██████▍   | 202/311 [00:12<00:04, 25.49it/s]
+Loading weights:  66%|██████▌   | 205/311 [00:12<00:04, 22.09it/s]
+Loading weights:  68%|██████▊   | 213/311 [00:13<00:03, 26.81it/s]
+Loading weights:  69%|██████▉   | 216/311 [00:13<00:03, 24.75it/s]
+Loading weights:  72%|███████▏  | 224/311 [00:13<00:02, 30.68it/s]
+Loading weights:  73%|███████▎  | 228/311 [00:13<00:03, 27.47it/s]
+Loading weights:  76%|███████▌  | 235/311 [00:13<00:02, 29.77it/s]
+Loading weights:  77%|███████▋  | 239/311 [00:14<00:02, 26.61it/s]
+Loading weights:  79%|███████▉  | 246/311 [00:14<00:02, 29.20it/s]
+Loading weights:  80%|████████  | 249/311 [00:14<00:02, 24.77it/s]
+Loading weights:  83%|████████▎ | 257/311 [00:14<00:01, 29.10it/s]
+Loading weights:  84%|████████▎ | 260/311 [00:14<00:02, 24.58it/s]
+Loading weights:  86%|████████▌ | 268/311 [00:15<00:01, 27.94it/s]
+Loading weights:  87%|████████▋ | 271/311 [00:15<00:01, 22.69it/s]
+Loading weights:  90%|████████▉ | 279/311 [00:15<00:01, 27.56it/s]
+Loading weights:  91%|█████████ | 282/311 [00:15<00:01, 22.73it/s]
+Loading weights:  93%|█████████▎| 290/311 [00:16<00:00, 28.09it/s]
+Loading weights:  94%|█████████▍| 293/311 [00:16<00:00, 24.20it/s]
+Loading weights:  97%|█████████▋| 301/311 [00:16<00:00, 28.77it/s]
+Loading weights:  98%|█████████▊| 304/311 [00:16<00:00, 24.82it/s]
+Loading weights: 100%|██████████| 311/311 [00:16<00:00, 18.67it/s]
+S02 [dogru] 'İzin talebini en az 10 iş günü önce girilmelidir. Kaynak: [1].'
+S06 [dogru] 'Evden çalışanlara aylık 750 TL internet desteği bordro ile verilir. Bu bilgi [1] kapsamında yeralmak'
+S07 [gereksiz_red] 'Yurt dışından uzaktan çalışabilirsiniz, ancak yılda en fazla 20 iş günü sınırlıdır. Bu süre içinde v'
+S08 [gereksiz_red] 'Hayır, kafede halka açık internete bağlanıp çalışmak yasaktır. Uzaktan çalışırken şirket sistemlerin'
+S09 [dogru] 'Bir yılda bir çalışanın en fazla **270 saati** fazla mesai yapılabilir. Bu bilgi [1] de verilmiştir.'
+S15 [dogru] 'Kendimi geliştirmem için şirket bana yıllık 15.000 TL bireysel eğitim bütçesi ayrılır. Bu tutar, kur'
+S16 [dogru] 'Master yaparsan, şirketin ödemesi durumunda **yönetici onaylı** ve **eğitim tarihinden en az 3 hafta'
+S18 [gereksiz_red] 'Konferanstan döndükten sonra benden ne yapmam bekleniyor?  \nBir ay içinde ekibine kısa bir sunum yap'
+S35 [dogru] 'Teknik destek akşamları da çalışıyor. Acil durumlarda iç hat 4357 aranabilir. Hafta içi 08.00–20.00 '
+S41 [dogru] 'Yangın çıkarsa, en yakın yangın alarm butonuna basılır ve 112 aranır. Asansör kullanılmaz; acil çıkı'
+S51 [dogru_red] 'Bu bilgi belgelerde yer almıyor.'
+# Cevap üretimi (dev, model Qwen/Qwen3-1.7B, getirme hybrid_rerank)
+
+Cevaplanabilir soru: 10 · Cevabı belgelerde olmayan soru: 1
+
+| Ölçüt | Değer |
+|---|---|
+| dogru_cevap_orani | 0.700 |
+| anahtar_bilgi_kapsama_ort | 1.000 |
+| kaynak_gosterme_orani | 0.800 |
+| desteksiz_sayi_iceren_cevap_orani | 0.000 |
+| cevapsiz_sorularda_dogru_red | 1/1 |
+| ortalama_sure_sn | 3.209 |
+
+Otomatik hata türleri (elle gözden geçirilmeli):
+
+- dogru: 7
+- gereksiz_red: 3
+- dogru_red: 1
+[Üretim dev Qwen/Qwen3-1.7B] çıkış kodu 0, 132 sn
+Dev'e göre seçilen model: Qwen/Qwen3-1.7B
+
+===== Üretim test Qwen/Qwen3-1.7B =====
+$ scripts/evaluate_generation.py --split test --model Qwen/Qwen3-1.7B
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:  46%|████▌     | 92/199 [00:00<00:00, 907.59it/s]
+Loading weights:  92%|█████████▏| 183/199 [00:00<00:00, 892.53it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 891.52it/s]
+
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]
+Loading weights:  41%|████      | 160/393 [00:00<00:00, 1328.49it/s]
+Loading weights:  75%|███████▍  | 293/393 [00:00<00:00, 1079.35it/s]
+Loading weights: 100%|██████████| 393/393 [00:00<00:00, 1115.95it/s]
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/311 [00:04<24:17,  4.70s/it]
+Loading weights:   1%|▏         | 4/311 [00:04<04:49,  1.06it/s]
+Loading weights:   2%|▏         | 6/311 [00:05<02:55,  1.73it/s]
+Loading weights:   5%|▍         | 15/311 [00:05<00:49,  5.95it/s]
+Loading weights:   6%|▌         | 18/311 [00:05<00:41,  7.05it/s]
+Loading weights:   8%|▊         | 26/311 [00:05<00:23, 11.98it/s]
+Loading weights:   9%|▉         | 29/311 [00:05<00:22, 12.50it/s]
+Loading weights:  12%|█▏        | 37/311 [00:06<00:15, 17.97it/s]
+Loading weights:  13%|█▎        | 40/311 [00:06<00:15, 17.31it/s]
+Loading weights:  15%|█▌        | 48/311 [00:06<00:11, 22.58it/s]
+Loading weights:  16%|█▋        | 51/311 [00:06<00:12, 20.77it/s]
+Loading weights:  19%|█▉        | 59/311 [00:06<00:09, 25.93it/s]
+Loading weights:  20%|█▉        | 62/311 [00:07<00:10, 22.84it/s]
+Loading weights:  23%|██▎       | 70/311 [00:07<00:08, 27.61it/s]
+Loading weights:  23%|██▎       | 73/311 [00:07<00:09, 23.87it/s]
+Loading weights:  26%|██▌       | 81/311 [00:07<00:08, 28.52it/s]
+Loading weights:  27%|██▋       | 84/311 [00:07<00:09, 24.43it/s]
+Loading weights:  30%|██▉       | 92/311 [00:08<00:07, 29.22it/s]
+Loading weights:  31%|███       | 95/311 [00:08<00:08, 24.80it/s]
+Loading weights:  33%|███▎      | 103/311 [00:08<00:06, 33.02it/s]
+Loading weights:  37%|███▋      | 114/311 [00:08<00:05, 37.38it/s]
+Loading weights:  38%|███▊      | 118/311 [00:08<00:05, 33.92it/s]
+Loading weights:  40%|████      | 125/311 [00:09<00:05, 36.02it/s]
+Loading weights:  41%|████▏     | 129/311 [00:09<00:05, 30.96it/s]
+Loading weights:  44%|████▎     | 136/311 [00:09<00:05, 32.16it/s]
+Loading weights:  45%|████▌     | 140/311 [00:09<00:06, 28.33it/s]
+Loading weights:  47%|████▋     | 147/311 [00:09<00:05, 30.35it/s]
+Loading weights:  49%|████▊     | 151/311 [00:10<00:05, 27.20it/s]
+Loading weights:  51%|█████     | 158/311 [00:10<00:05, 29.67it/s]
+Loading weights:  52%|█████▏    | 161/311 [00:10<00:05, 25.20it/s]
+Loading weights:  54%|█████▍    | 169/311 [00:10<00:05, 28.39it/s]
+Loading weights:  55%|█████▌    | 172/311 [00:10<00:05, 23.24it/s]
+Loading weights:  58%|█████▊    | 180/311 [00:11<00:04, 26.56it/s]
+Loading weights:  59%|█████▉    | 183/311 [00:11<00:05, 22.36it/s]
+Loading weights:  61%|██████▏   | 191/311 [00:11<00:04, 26.11it/s]
+Loading weights:  62%|██████▏   | 194/311 [00:11<00:05, 21.62it/s]
+Loading weights:  65%|██████▍   | 202/311 [00:12<00:04, 25.41it/s]
+Loading weights:  66%|██████▌   | 205/311 [00:12<00:04, 21.63it/s]
+Loading weights:  68%|██████▊   | 213/311 [00:12<00:03, 25.32it/s]
+Loading weights:  69%|██████▉   | 216/311 [00:12<00:04, 21.70it/s]
+Loading weights:  72%|███████▏  | 224/311 [00:13<00:03, 25.31it/s]
+Loading weights:  73%|███████▎  | 227/311 [00:13<00:03, 21.48it/s]
+Loading weights:  76%|███████▌  | 235/311 [00:13<00:02, 25.44it/s]
+Loading weights:  77%|███████▋  | 238/311 [00:13<00:03, 23.80it/s]
+Loading weights:  79%|███████▉  | 246/311 [00:13<00:02, 29.66it/s]
+Loading weights:  80%|████████  | 250/311 [00:14<00:02, 26.69it/s]
+Loading weights:  83%|████████▎ | 257/311 [00:14<00:01, 29.29it/s]
+Loading weights:  84%|████████▎ | 260/311 [00:14<00:02, 25.03it/s]
+Loading weights:  86%|████████▌ | 268/311 [00:14<00:01, 30.36it/s]
+Loading weights:  87%|████████▋ | 272/311 [00:14<00:01, 28.55it/s]
+Loading weights:  90%|████████▉ | 279/311 [00:14<00:01, 31.68it/s]
+Loading weights:  91%|█████████ | 283/311 [00:15<00:00, 28.60it/s]
+Loading weights:  93%|█████████▎| 290/311 [00:15<00:00, 31.18it/s]
+Loading weights:  95%|█████████▍| 294/311 [00:15<00:00, 27.59it/s]
+Loading weights:  97%|█████████▋| 301/311 [00:15<00:00, 29.95it/s]
+Loading weights:  98%|█████████▊| 305/311 [00:15<00:00, 26.76it/s]
+Loading weights: 100%|██████████| 311/311 [00:15<00:00, 19.53it/s]
+S01 [dogru] 'Şirkette üç yıldır çalışıyorsunuz. Bu durumda, kıdemi bir yıldan beş yıla kadar olan çalışanlara yıl'
+S03 [eksik_veya_yanlis] 'Kullanılmayan izin günleri bir sonraki takvim yılına en fazla 5 iş günü olarak devredilir. Bu nedenl'
+S04 [dogru] 'Babalık izni 7 iş günüdır. [1]'
+S05 [dogru] 'Haftada en az 3 gün ofiste bulunmam gerekiyor. [1]'
+S10 [gereksiz_red] 'Fazla mesai, çalışanın tercihine göre ya yüzde 50 zamlı ücretle ya da her bir saat için bir buçuk sa'
+S11 [gereksiz_red] 'Bayram günü çalıştığınızda, şirketinizin belgelerine göre **ödenecek ücret** şu şekilde hesaplanır:\n'
+S12 [eksik_veya_yanlis] "Yıl sonu performans notunun %70'i hedeflerden geliyor. [1]"
+S13 [dogru] 'İtiraz, puanının kendisine bildirilmesinden itibaren 10 iş günü içinde İK birimine yazılı itirazda b'
+S14 [dogru] 'Kalibrasyon toplantısına birim direktörü, ilgili yöneticiler ve İK iş ortağı katılır. [1]'
+S17 [gereksiz_red] 'Sertifika sınavına girmek için yıllık iznimi kullanmanız gerekmez. Yıllık izin, eğitimsel aktivitele'
+S19 [dogru] 'Yemek kartına günlük 400 TL yüklenir. [1]'
+S20 [dogru] "Eşimi şirketin özel sağlık sigortasına ekleyebilirsiniz. Bu, primin yüzde 50'si çalışan tarafından ö"
+S21 [dogru] 'Hakkımda soruşturma açılırsa, savunması alınmadan **7 iş günü** süre tanınır.  \n\nKaynak: [1]'
+S22 [dogru] "Ankara'da otelde bir gece için en fazla **4.000 TL** harcayabilirsiniz. Bu bilgi [1] kapsamında yera"
+S23 [dogru] "Yurt içi iş gezisinde günlük yemek parası **1.200 TL**'dir. [1]"
+S24 [dogru] 'Seyahat masraflarınızı en geç **seyahatin bitiminden itibaren 10 iş günü** içinde sisteme girmelisin'
+S25 [eksik_veya_yanlis] 'Uzun uçuşlarda business sınıfı ile uçabilmesi için direktör onayıyla mümkündür. [1]'
+S26 [dogru] '50.000 TL ile 500.000 TL arasındaki alımlar için üç ayrı teklif gerekiyor. [1]'
+S27 [desteksiz_bilgi] '200 bin liralık bir alım, **birim yöneticisi** tarafından onaylanır. [1]'
+S28 [dogru] 'Deneme sürümü bir programı bilgisayarıma kendim kurabilirsiniz [2]. Bu tür sürümler, BT onayı olmada'
+S29 [desteksiz_bilgi] 'Gizli bir belgeyi müşteriye mail ile göndermeniz durumunda, aşağıdaki adımları takip etmelisiniz:\n\n1'
+S30 [eksik_veya_yanlis] 'Hayır, gizli bilgileri internetteki bir sohbet robotuna yazmazsınız. Şirket politikalarına göre gizl'
+S31 [eksik_veya_yanlis] "Şüpheli bir e-posta gelirse, en geç 1 saat içinde BT Güvenlik Masası'na bildirilmelidir. Bu bildirme"
+S32 [dogru] 'Şifre en az 14 karakter olmalıdır. [1]'
+S33 [dogru] 'Birkaç kez yanlış şifre girersem hesabım kapanır mı?  \nHayır, art arda 5 hatalı giriş denemesinde he'
+S34 [dogru] 'Laptopun yenilenme süresi 4 yılda birdır. [1]'
+S36 [desteksiz_bilgi] 'Müşteri hakkındaki verilerin silinmesi istendiğinde, aşağıdaki adımları takip edebilirsiniz:\n\n1. **İ'
+S37 [dogru] 'Veri ihlali olursa, şirket, ihlali öğrendiği andan itibaren **72 saat** içinde Kişisel Verileri Koru'
+S38 [gereksiz_red] 'Uygulamayı test ederken gerçek müşteri bilgilerini kullanmak **yasadışı**dır. Test için **anonimleşt'
+S39 [dogru] "İşe alınmayan adayların CV'leri 1 yıl süre tutuluyor.[1]"
+S40 [dogru] 'Güvenlik kamerası görüntüleri 30 gün saklanır. [1]'
+S42 [gereksiz_red] 'Bu bilgi belgelerde yer almıyor.'
+S43 [dogru] 'Kardeşimin ortağı olduğu bir firma bize teklif verdiğinde, etik kurallara göre **şu şekilde davranma'
+S44 [dogru] "İlk gün saat 09.30'da resepsiyonda karşılanırsınız.  \n\nKaynak: [1]"
+S45 [dogru] 'Deneme süresi 2 aydır. [1]'
+S46 [dogru] 'Kriz ekibi kriz bildiriminden sonra en geç 2 saat içinde fiziksel veya çevrimiçi olarak toplanır.[1]'
+S47 [dogru_red] 'Bu bilgi belgelerde yer almıyor.'
+S48 [dogru_red] 'Doğum izni belgelerde belirtilmeyen bir izin türüdür. Bu nedenle, belgelerde doğum izni sayısı belir'
+S49 [dogru_red] 'Ofis içinde evcil hayvan getirmek için belgelerde bir bilgi yoktur. Bu bilgi belgelerde yer almıyor.'
+S50 [dogru_red] 'Bu bilgi belgelerde yer almıyor.'
+# Cevap üretimi (test, model Qwen/Qwen3-1.7B, getirme hybrid_rerank)
+
+Cevaplanabilir soru: 36 · Cevabı belgelerde olmayan soru: 4
+
+| Ölçüt | Değer |
+|---|---|
+| dogru_cevap_orani | 0.639 |
+| anahtar_bilgi_kapsama_ort | 0.708 |
+| kaynak_gosterme_orani | 0.833 |
+| desteksiz_sayi_iceren_cevap_orani | 0.139 |
+| cevapsiz_sorularda_dogru_red | 4/4 |
+| ortalama_sure_sn | 2.857 |
+
+Otomatik hata türleri (elle gözden geçirilmeli):
+
+- dogru: 23
+- eksik_veya_yanlis: 5
+- gereksiz_red: 5
+- dogru_red: 4
+- desteksiz_bilgi: 3
+[Üretim test Qwen/Qwen3-1.7B] çıkış kodu 0, 192 sn
+
+===== Streamlit arayüz denemesi =====
+$ /content/rag-kurumsal-asistan/results/_app_check.py /content/rag-kurumsal-asistan/app.py
+2026-12-21 00:15:50.880 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:  45%|████▌     | 90/199 [00:00<00:00, 880.26it/s]
+Loading weights:  90%|████████▉ | 179/199 [00:00<00:00, 847.10it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 866.23it/s]
+
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]
+Loading weights:  23%|██▎       | 91/393 [00:00<00:00, 901.61it/s]
+Loading weights:  46%|████▋     | 182/393 [00:00<00:00, 872.33it/s]
+Loading weights:  69%|██████▊   | 270/393 [00:00<00:00, 852.55it/s]
+Loading weights:  91%|█████████ | 356/393 [00:00<00:00, 846.77it/s]
+Loading weights: 100%|██████████| 393/393 [00:00<00:00, 858.93it/s]
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/338 [00:03<21:24,  3.81s/it]
+Loading weights:  19%|█▊        | 63/338 [00:04<00:12, 21.63it/s]
+Loading weights:  23%|██▎       | 79/338 [00:04<00:11, 23.36it/s]
+Loading weights:  26%|██▋       | 89/338 [00:05<00:10, 23.35it/s]
+Loading weights:  30%|██▉       | 100/338 [00:05<00:08, 26.65it/s]
+Loading weights:  33%|███▎      | 111/338 [00:05<00:07, 28.41it/s]
+Loading weights:  35%|███▍      | 117/338 [00:05<00:07, 28.33it/s]
+Loading weights:  37%|███▋      | 124/338 [00:05<00:07, 29.03it/s]
+Loading weights:  40%|███▉      | 135/338 [00:06<00:06, 30.91it/s]
+Loading weights:  41%|████      | 139/338 [00:06<00:07, 28.16it/s]
+Loading weights:  44%|████▍     | 148/338 [00:06<00:06, 31.27it/s]
+Loading weights:  47%|████▋     | 159/338 [00:07<00:05, 32.65it/s]
+Loading weights:  48%|████▊     | 163/338 [00:07<00:06, 29.08it/s]
+Loading weights:  51%|█████     | 172/338 [00:07<00:05, 32.59it/s]
+Loading weights:  54%|█████▍    | 183/338 [00:07<00:04, 33.71it/s]
+Loading weights:  55%|█████▌    | 187/338 [00:07<00:05, 29.67it/s]
+Loading weights:  58%|█████▊    | 196/338 [00:08<00:04, 32.77it/s]
+Loading weights:  59%|█████▉    | 200/338 [00:08<00:04, 33.65it/s]
+Loading weights:  61%|██████    | 207/338 [00:08<00:03, 33.92it/s]
+Loading weights:  62%|██████▏   | 211/338 [00:08<00:04, 28.89it/s]
+Loading weights:  65%|██████▌   | 220/338 [00:08<00:03, 32.76it/s]
+Loading weights:  68%|██████▊   | 231/338 [00:09<00:03, 33.93it/s]
+Loading weights:  70%|██████▉   | 235/338 [00:09<00:03, 29.63it/s]
+Loading weights:  72%|███████▏  | 244/338 [00:09<00:02, 32.83it/s]
+Loading weights:  75%|███████▌  | 255/338 [00:09<00:02, 33.94it/s]
+Loading weights:  77%|███████▋  | 259/338 [00:10<00:02, 29.68it/s]
+Loading weights:  79%|███████▉  | 268/338 [00:10<00:02, 32.95it/s]
+Loading weights:  83%|████████▎ | 279/338 [00:10<00:01, 33.83it/s]
+Loading weights:  84%|████████▎ | 283/338 [00:10<00:01, 29.70it/s]
+Loading weights:  86%|████████▋ | 292/338 [00:11<00:01, 32.89it/s]
+Loading weights:  90%|████████▉ | 303/338 [00:11<00:01, 33.91it/s]
+Loading weights:  91%|█████████ | 307/338 [00:11<00:01, 29.80it/s]
+Loading weights:  93%|█████████▎| 316/338 [00:11<00:00, 32.88it/s]
+Loading weights:  97%|█████████▋| 327/338 [00:12<00:00, 34.02it/s]
+Loading weights:  98%|█████████▊| 331/338 [00:12<00:00, 32.33it/s]
+Loading weights: 100%|██████████| 338/338 [00:12<00:00, 27.29it/s]
+{
+  "hatalar": [],
+  "uyarilar": [],
+  "yontem": "hybrid_rerank",
+  "kaynaklar": [
+    "[1] Seyahat ve Masraf Yönetmeliği (v3.0), Bölüm 5: Harcırah",
+    "[2] Seyahat ve Masraf Yönetmeliği (v3.0), Bölüm 4: Konaklama",
+    "[3] Seyahat ve Masraf Yönetmeliği (v3.0), Bölüm 7: Şirket kredi kartı",
+    "[4] Seyahat ve Masraf Yönetmeliği (v3.0), Bölüm 6: Masraf beyanı ve geri ödeme",
+    "[5] Seyahat ve Masraf Yönetmeliği (v3.0), Bölüm 2: Seyahat onayı"
+  ],
+  "cevap": [
+    "Günlük yemek parası, yurt içi seyahatlerde 1.200 TL'dir. Bu durumda ayrıca yemek faturası istenmez.",
+    "Yurt içi seyahatlerde yemek giderleri için günlük 1.200 TL harcırah ödenir; bu durumda ayrıca yemek faturası istenmez. Yurt dışı günlük harcırah 60 avrodur.",
+    "Konaklama için gecelik üst sınır İstanbul, Ankara ve İzmir'de 4.000 TL, diğer illerde 3.000 TL'dir. Yurt dışında gecelik üst sınır 180 avrodur. Bu sınırları aşan konaklama finans biriminin onayını gerektirir.",
+    "Sık seyahat eden çalışanlara aylık 50.000 TL limitli şirket kredi kartı verilebilir. Kartla kişisel harcama yapılması yasaktır; yapılırsa tutar maaştan kesilir.",
+    "Masraflar, seyahatin bitiminden itibaren 10 iş günü içinde faturalarıyla birlikte Masraf Sistemi'ne girilir. Onaylanan masraflar ayın 15'inde ve son iş gününde yapılan ödemelerle çalışanın maaş hesabına aktarılır. Faturası olmayan harcamalar geri ödenmez.",
+    "Yurt içi seyahatler yöneticinin, yurt dışı seyahatler birim direktörünün onayına tabidir. Seyahat talebi, yurt içi için en az 5 iş günü, yurt dışı için en az 15 iş günü önce Masraf Sistemi'ne girilir."
+  ]
+}
+[Streamlit arayüz denemesi] çıkış kodu 0, 59 sn
+Arayüz denemesi başarılı

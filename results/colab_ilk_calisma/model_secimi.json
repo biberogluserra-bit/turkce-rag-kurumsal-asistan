@@ -1,0 +1,22 @@
+{
+  "secilen": "Qwen/Qwen3-1.7B",
+  "dev_ozetleri": {
+    "Qwen/Qwen2.5-1.5B-Instruct": {
+      "dogru_cevap_orani": 0.0,
+      "anahtar_bilgi_kapsama_ort": 0.5,
+      "kaynak_gosterme_orani": 0.1,
+      "desteksiz_sayi_iceren_cevap_orani": 0.2,
+      "cevapsiz_sorularda_dogru_red": "0/1",
+      "ortalama_sure_sn": 2.6545454545454543
+    },
+    "Qwen/Qwen3-1.7B": {
+      "dogru_cevap_orani": 0.7,
+      "anahtar_bilgi_kapsama_ort": 1.0,
+      "kaynak_gosterme_orani": 0.8,
+      "desteksiz_sayi_iceren_cevap_orani": 0.0,
+      "cevapsiz_sorularda_dogru_red": "1/1",
+      "ortalama_sure_sn": 3.2090909090909094
+    }
+  },
+  "kural": "dev doğru cevap oranı, eşitlikte desteksiz sayı oranı"
+}
